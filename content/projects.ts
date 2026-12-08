@@ -1,10 +1,24 @@
 /**
  * PROJECTEN — centrale datastructuur.
+ * De projectenpagina, de projectweergave (lightbox), de projectpagina's en de homepage
+ * halen hun gegevens allemaal uit dit ene bestand. Paginacode hoef je niet aan te raken.
+ *
+ * Een tekst aanpassen:
+ *   - Zoek het project hieronder (op `title` of `slug`) en pas het veld aan:
+ *       title          projecttitel
+ *       description    korte omschrijving (projectpagina, zoekmachines)
+ *       beschrijving   langere tekst in de projectweergave: één tekst per alinea, tussen "…"
+ *       gallery[].alt  omschrijving van een foto (voor schermlezers en Google)
  *
  * Een project toevoegen:
  *   1. Zet de originele foto's in  fotos/<slug>/01.jpg, 02.jpg, …  (volgorde = galerijvolgorde)
- *   2. Voer `npm run images` uit (maakt de WebP-versies + afmetingen aan)
- *   3. Voeg hieronder een object toe aan `projects`
+ *   2. Voer `npm run images` uit (maakt de geoptimaliseerde WebP-versies + afmetingen aan)
+ *   3. Kopieer hieronder een bestaand project, geef het een nieuw `id`, `slug` en `order`
+ *      en vul de velden in. `order` bepaalt ook het nummer (01, 02, …) op de site.
+ *
+ * Velden: slug (= id in de URL, bv. /projecten/#<slug>), order (= nummer), title (= titel),
+ * categories[0] (= categorie), description (= korte omschrijving), beschrijving,
+ * gallery (= foto's: bestandsnaam + alt-tekst).
  *
  * De structuur is bewust "plat" gehouden, zodat ze later 1-op-1 naar een CMS
  * (Sanity, Payload, …) kan worden overgezet: elk veld hieronder wordt dan een CMS-veld.
@@ -33,6 +47,8 @@ export type Project = {
   /** Eerste categorie = hoofdcategorie (wordt als label getoond) */
   categories: Category[];
   description: string;
+  /** Langere tekst in de projectweergave (lightbox): één string per alinea */
+  beschrijving: string[];
   /** Beeld bovenaan de projectpagina (liggend) */
   hero: string;
   /** Liggende en staande coverfoto voor de overzichtsgrids */
@@ -48,6 +64,7 @@ export type Project = {
   scope?: string[];
 };
 
+// Beschrijvingen zijn voorstellen — laten nakijken door MHD vóór livegang.
 export const projects: Project[] = [
   {
     id: 1,
@@ -56,6 +73,10 @@ export const projects: Project[] = [
     categories: ["interieur"],
     description:
       "Een volledige binnenafwerking in maatwerk: keuken, kastenwanden, slaapkamers en kinderkamer. Greeploze volumes in kalkafwerking, gecombineerd met eiken fronten en grepen.",
+    beschrijving: [
+      "Een woning waar rust de toon zet. Kalkafgewerkte wanden en warm eiken vormen een ingetogen palet dat het daglicht zacht opvangt en door de ruimte laat vloeien.",
+      "Het maatwerk schrijnwerk verbindt keuken, eet- en leefruimte tot één geheel: een strakke kastenwand die zich terugtrekt, een eiland dat overloopt in een geïntegreerde zitbank, en details die bewust onzichtbaar blijven. In de slaapkamers en de kinderkamer loopt dezelfde lijn door, tot in een stapelbed in eiken. Een interieur dat niet om aandacht vraagt, maar het dagelijkse leven draagt.",
+    ],
     hero: "01",
     cover: "05",
     coverPortrait: "03",
@@ -85,6 +106,10 @@ export const projects: Project[] = [
     categories: ["totaalprojecten", "exterieur", "interieur"],
     description:
       "Een uitbouw waarin binnen en buiten op elkaar aansluiten. Gevelbekleding, keuken in zwart eiken, eiken wandbekleding en maatkasten als één geheel.",
+    beschrijving: [
+      "Een uitbouw die de woning opent naar de tuin. Buiten staat een donkere gevelbekleding naast lichte baksteen; binnen geeft een eiken wandbekleding de ruimte warmte en samenhang. Grote glaspartijen laten het licht diep naar binnen vallen.",
+      "Het maatwerk is tot in de details op elkaar afgestemd: een keuken in zwart eiken met een donker natuurstenen werkblad, een bar met een geribbeld front en een tv-wand met open nissen. Donker en licht wisselen elkaar rustig af. Binnen en buiten lezen als één doordacht geheel.",
+    ],
     hero: "02",
     cover: "01",
     coverPortrait: "06",
@@ -115,6 +140,10 @@ export const projects: Project[] = [
     location: "Kortrijk",
     description:
       "Een poolhouse met houten gevelbekleding en grote glaspartijen. Binnen een eiken wand en een bar met zwart werkblad.",
+    beschrijving: [
+      "Een poolhouse aan het zwembad, opgevat als een rustig paviljoen in de tuin. Een gevel in verticaal hout en grote glazen wanden laten het volume licht ogen en vervagen de grens tussen binnen en buiten.",
+      "Binnen loopt het eiken door over de wanden en omkadert het een bar met een zwart werkblad en open nissen. Onder het overdekte terras ontstaat een beschutte plek om te zitten, met zicht op het water. Een eenvoudig volume, met aandacht voor de lijnen en de aansluitingen.",
+    ],
     hero: "01",
     cover: "03",
     coverPortrait: "07",
@@ -140,6 +169,10 @@ export const projects: Project[] = [
     location: "Nieuwpoort",
     description:
       "Keuken, schuifwanden en kastenwanden in licht eiken, gecombineerd met terrazzo. Toestellen en opbergruimte zijn volledig geïntegreerd.",
+    beschrijving: [
+      "Een appartement in zachte, lichte tinten, waar elke ruimte rustig in de volgende overloopt. Licht eiken en terrazzo vormen samen een helder palet dat het daglicht weerkaatst en de ruimtes een kalme samenhang geeft.",
+      "De keuken zit achter een glazen wand, met eiken fronten, een werkblad en spatwand in terrazzo en open schappen die het geheel licht houden. Kastenwanden en schuifwanden zijn op maat ingepast, met een verlichte nis als zacht accent. Ook binnenin is aan alles gedacht: toestellen en afvalbakken verdwijnen volledig in het meubel.",
+    ],
     hero: "01",
     cover: "01",
     coverPortrait: "02",
@@ -165,6 +198,10 @@ export const projects: Project[] = [
     categories: ["interieur"],
     description:
       "Kamerhoge kastenwanden met ingefreesde grepen, doorgetrokken tot een bureau op maat.",
+    beschrijving: [
+      "Kamerhoge kastenwanden die opgaan in de architectuur van de kamer. De fronten in een zachte, warme tint lopen strak door tot aan het plafond, met verticale grepen die in het front zijn ingefreesd en nauwelijks opvallen.",
+      "De kastenwand loopt over in een bureau op maat met een houten blad, zodat opbergen en werken één doorlopend geheel vormen. Een open kast met houten legplanken breekt het ritme en geeft de wand wat ademruimte. Maatwerk dat zich terugtrekt: rustig, functioneel en tot in de details afgewerkt.",
+    ],
     hero: "01",
     cover: "01",
     coverPortrait: "02",
@@ -189,6 +226,10 @@ export const projects: Project[] = [
     categories: ["interieur"],
     description:
       "Toog, achterbuffet, wandbekleding en vaste zitbanken voor een café. Gemaakt voor intensief dagelijks gebruik.",
+    beschrijving: [
+      "Een café met een warme, huiselijke sfeer onder een houten balkenplafond. Een lange toog met een donker blad en houten fronten, en daarachter een buffet met verlichte nissen en open schappen voor glazen en flessen.",
+      "Het maatwerk is gemaakt voor intensief dagelijks gebruik, met robuuste materialen en kasten die achter de toog binnen handbereik liggen. Langs de wand lopen vaste zitbanken, met licht dat zacht over de wand strijkt. Wandbekleding en meubilair vormen één geheel, zodat de zaak rust uitstraalt, ook wanneer het druk is.",
+    ],
     hero: "01",
     cover: "01",
     coverPortrait: "07",

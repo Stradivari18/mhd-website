@@ -71,7 +71,7 @@ export function ProjectCard({
   return (
     <ProjectTileLink
       href={`/projecten/${p.slug}/`}
-      data={lightboxData(p, { link: true })}
+      data={lightboxData(p, { detail: true })}
       className="group block cursor-zoom-in"
       ariaLabel={`${p.title} — ${categoryLabel(p.categories[0])}: bekijk de foto's`}
     >

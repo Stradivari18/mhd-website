@@ -1,4 +1,6 @@
 import { CategoryFilters, EmptyCategory, ProjectGrid } from "./projects";
+import { ProjectHashOpener } from "./LightboxTrigger";
+import { lightboxData } from "@/lib/lightbox";
 import { categories, projectsIn, sortedProjects, type Category } from "@/content/projects";
 
 export function ProjectsIndex({ category }: { category?: Category }) {
@@ -10,6 +12,7 @@ export function ProjectsIndex({ category }: { category?: Category }) {
 
   return (
     <>
+      <ProjectHashOpener items={list.map((p) => lightboxData(p, { detail: true }))} />
       {/* Opening op zwart */}
       <section className="theme-dark">
         <div className="wrap pt-[clamp(5rem,11vw,11rem)] pb-[clamp(2.5rem,4vw,4rem)]">

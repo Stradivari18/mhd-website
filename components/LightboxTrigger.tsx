@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { openLightbox, type LightboxData } from "./Lightbox";
 
 type Data = Omit<LightboxData, "index">;
@@ -40,4 +41,26 @@ export function ZoomButton({ data, index, label, children }: { data: Data; index
       {children}
     </button>
   );
+}
+
+/**
+ * Opent het project uit de URL (#<slug>) bij het laden van de pagina en bij
+ * vooruit/terug in de browser. Zo werkt een gedeelde link als /projecten/#poolhouse-kortrijk.
+ */
+export function ProjectHashOpener({ items }: { items: Data[] }) {
+  useEffect(() => {
+    const check = () => {
+      const slug = decodeURIComponent(window.location.hash.slice(1));
+      const d = slug && items.find((i) => i.detail?.slug === slug);
+      if (d && !document.getElementById("lightbox")) openLightbox({ ...d, index: 0 });
+    };
+    // Een frame wachten, zodat de lightbox in de layout al luistert
+    const raf = requestAnimationFrame(check);
+    window.addEventListener("popstate", check);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("popstate", check);
+    };
+  }, [items]);
+  return null;
 }
