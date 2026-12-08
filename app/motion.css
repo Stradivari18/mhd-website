@@ -50,3 +50,53 @@
     }
   }
 }
+
+/* ---------- Intro "schuifdeur" (components/motion/IntroOverlay.tsx) ---------
+   Het paneel staat altijd in de HTML, maar is enkel zichtbaar zolang <html> de
+   class `intro-pending` heeft (gezet door het inline script in app/layout.tsx).
+   Zo ligt het er vanaf de allereerste paint, zonder flits en zonder JavaScript
+   geen paneel. */
+
+.intro-overlay { display: none; }
+
+html.intro-pending { overflow: hidden; }
+
+html.intro-pending .intro-overlay {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+
+.intro-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f2efe9; /* kalk */
+  will-change: transform;
+}
+
+.intro-logo {
+  color: #0b0b0b; /* zwart */
+  will-change: transform;
+}
+
+.intro-logo svg {
+  display: block;
+  width: clamp(120px, 24vw, 280px); /* schaalt mee met het scherm */
+  height: auto;
+  overflow: visible;
+}
+
+.intro-letter { opacity: 0; } /* GSAP laat ze infaden */
+
+/* De zoom van de herofoto wacht tot de deur opengaat */
+html.intro-pending .hero-zoom img { animation-play-state: paused; }
+
+/* Extra zekerheid: bij "minder beweging" nooit een paneel */
+@media (prefers-reduced-motion: reduce) {
+  html.intro-pending { overflow: auto; }
+  html.intro-pending .intro-overlay { display: none; }
+}

@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
 import { LightboxHost } from "@/components/Lightbox";
+import { IntroOverlay } from "@/components/motion/IntroOverlay";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -30,6 +31,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: "#0b0b0b",
 };
+
+/** Draait vóór de eerste paint. Key en vangnet-tijd: pas hier aan. */
+const INTRO_SCRIPT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(!sessionStorage.getItem('mhd-intro-seen')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('intro-pending');sessionStorage.setItem('mhd-intro-seen','1');window.__mhdIntroFailsafe=setTimeout(function(){d.classList.remove('intro-pending')},4000)}}catch(e){}})();`;
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -58,8 +62,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
         <link rel="preconnect" href="https://p.typekit.net" crossOrigin="" />
         <link rel="stylesheet" href="https://use.typekit.net/ytx6hpy.css" />
-        {/* Activeert de reveal-animaties enkel wanneer JavaScript beschikbaar is */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* - "js": reveal-animaties enkel wanneer JavaScript beschikbaar is
+            - "intro-pending": intro-paneel tonen bij het eerste bezoek in deze sessie
+              (niet bij "minder beweging"); vangnet haalt het na 4 s altijd weg */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-dvh flex flex-col">
@@ -69,6 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <RevealObserver />
         <LightboxHost />
+        <IntroOverlay />
       </body>
     </html>
   );
