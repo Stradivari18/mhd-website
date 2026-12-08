@@ -1,6 +1,7 @@
 import { Picture } from "@/components/Picture";
 import { ArrowLink } from "@/components/ui";
 import { site } from "@/content/site";
+import { werkwijze } from "@/content/werkwijze";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
@@ -12,41 +13,8 @@ export const metadata = pageMeta({
 
 const delay = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as React.CSSProperties;
 
-/*
- * Ruimte voor later: zodra er foto's van het team, het atelier of het werkproces zijn,
- * vervang je de projectbeelden hieronder (props `slug` + `id` van <Picture>) of voeg je
- * een map fotos/over-ons/ toe en verwijs je daarnaar. Label ze dan ook zo in de alt-tekst.
- */
-/**
- * "Zo werken we" — drie stappen, elk met een echt beeld uit het atelier of een realisatie.
- * Foto's staan in fotos/over-ons/ (01–04). Teksten zijn kort gehouden en gebaseerd op de huidige website.
- */
-const steps = [
-  {
-    no: "01",
-    title: "Met de hand",
-    text: "Kwalitatief hout en Belgische materialen, ambachtelijk bewerkt in ons atelier in Izegem.",
-    img: "02",
-    alt: "Vakman freest een massief houten kader in het atelier",
-    ratio: "16 / 10",
-  },
-  {
-    no: "02",
-    title: "Met precisie",
-    text: "Elk project tekenen we zelf. Een modern machinepark zorgt dat alles tot op de millimeter klopt.",
-    img: "03",
-    alt: "Medewerker van MHD aan de paneelzaag in het atelier",
-    ratio: "16 / 10",
-  },
-  {
-    no: "03",
-    title: "Bij u thuis",
-    text: "Tot het resultaat past bij uw ruimte, uw smaak en uw manier van leven.",
-    img: "04",
-    alt: "Gezin aan een bar op maat met eiken wandbekleding",
-    ratio: "3 / 2",
-  },
-];
+/** De stappen van "Zo werken we" staan in content/werkwijze.ts (tekst, foto, alt). */
+const STEP_RATIO = "16 / 10";
 
 export default function AboutPage() {
   return (
@@ -86,7 +54,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Zo werken we — vier stappen, afwisselend beeld links en rechts */}
+      {/* Zo werken we — de stappen uit content/werkwijze.ts, afwisselend beeld links en rechts */}
       <section className="theme-light" aria-labelledby="steps-title">
         <div className="wrap py-[var(--section)]">
           <div className="grid-12 gap-y-6 items-end mb-[clamp(4rem,8vw,8rem)]" data-reveal>
@@ -95,17 +63,17 @@ export default function AboutPage() {
           </div>
 
           <ol className="flex flex-col gap-[clamp(4.5rem,9vw,9rem)]">
-            {steps.map((st, i) => {
+            {werkwijze.map((st, i) => {
               const flip = i % 2 === 1;
               return (
-                <li key={st.no} className="grid-12 gap-y-8 items-center" data-reveal>
+                <li key={st.nummer} className="grid-12 gap-y-8 items-center" data-reveal>
                   <div className={`col-span-12 lg:col-span-7 ${flip ? "lg:col-start-6 lg:order-2" : ""}`}>
-                    <Picture slug="over-ons" id={st.img} alt={st.alt} sizes="(min-width:1024px) 58vw, 100vw" ratio={st.ratio} />
+                    <Picture slug="over-ons" id={st.foto} alt={st.alt} sizes="(min-width:1024px) 58vw, 100vw" ratio={STEP_RATIO} />
                   </div>
                   <div className={`col-span-12 md:col-span-8 lg:col-span-4 ${flip ? "lg:col-start-1 lg:order-1" : "lg:col-start-9"}`}>
-                    <span className="t-label text-accent t-num">{st.no}</span>
-                    <h3 className="mt-5 t-caps !tracking-[0.1em] text-[clamp(1.375rem,2vw,1.875rem)] leading-[1.2]">{st.title}</h3>
-                    <p className="text-grey mt-4 t-lead max-w-[32ch]">{st.text}</p>
+                    <span className="t-label text-accent t-num">{st.nummer}</span>
+                    <h3 className="mt-5 t-caps !tracking-[0.1em] text-[clamp(1.375rem,2vw,1.875rem)] leading-[1.2]">{st.titel}</h3>
+                    <p className="text-grey mt-4 t-lead max-w-[32ch]">{st.tekst}</p>
                   </div>
                 </li>
               );
