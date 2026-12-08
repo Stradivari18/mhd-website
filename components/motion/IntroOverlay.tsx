@@ -25,7 +25,7 @@ const TIMING = {
 
 /** Bewegingen — pas hier aan. */
 const MOTION = {
-  LETTER_RISE: 14, // px die elke letter omhoog komt
+  LETTER_RISE: 8, // px die elke letter omhoog komt (in verhouding tot het kleine logo)
   LOGO_EXTRA_LIFT: "-14vh", // het logo schuift sneller dan het paneel mee omhoog, voor diepte
 };
 

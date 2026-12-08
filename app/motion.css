@@ -74,18 +74,18 @@ html.intro-pending .intro-overlay {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #f2efe9; /* kalk */
+  background: #0b0b0b; /* zwart, zoals de header */
   will-change: transform;
 }
 
 .intro-logo {
-  color: #0b0b0b; /* zwart */
+  color: #f2efe9; /* kalkwit, zoals het logo in de header */
   will-change: transform;
 }
 
 .intro-logo svg {
   display: block;
-  width: clamp(120px, 24vw, 280px); /* schaalt mee met het scherm */
+  width: clamp(72px, 7vw, 104px); /* klein en verfijnd; schaalt licht mee met het scherm */
   height: auto;
   overflow: visible;
 }
