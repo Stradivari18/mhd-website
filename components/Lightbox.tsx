@@ -220,10 +220,10 @@ export function LightboxHost() {
           <div className="lb-split__text">
             <div className="lb-split__copy">
               <p className="t-label text-accent t-num">{detail.number}</p>
-              <h2 id="lightbox-title" className="mt-6 t-caps !tracking-[0.08em] text-[min(clamp(1.75rem,2.6vw,2.5rem),8vw)] leading-[1.15]">
+              <h2 id="lightbox-title" className="mt-[clamp(1rem,2.6vh,1.5rem)] t-caps !tracking-[0.08em] text-[min(clamp(1.75rem,2.6vw,2.5rem),8vw,5.2vh)] leading-[1.15]">
                 {data.title}
               </h2>
-              <p className="t-label text-grey mt-5">{detail.category}</p>
+              <p className="t-label text-grey mt-[clamp(0.75rem,2.2vh,1.25rem)]">{detail.category}</p>
               <span className="lb-split__rule" aria-hidden="true" />
               <div className="lb-split__body">
                 {detail.paragraphs.map((p) => (

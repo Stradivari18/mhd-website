@@ -75,7 +75,7 @@ export const projects: Project[] = [
       "Een volledige binnenafwerking in maatwerk: keuken, kastenwanden, slaapkamers en kinderkamer. Greeploze volumes in kalkafwerking, gecombineerd met eiken fronten en grepen.",
     beschrijving: [
       "Een woning waar rust de toon zet. Kalkafgewerkte wanden en warm eiken vormen een ingetogen palet dat het daglicht zacht opvangt en door de ruimte laat vloeien.",
-      "Het maatwerk schrijnwerk verbindt keuken, eet- en leefruimte tot één geheel: een strakke kastenwand die zich terugtrekt, een eiland dat overloopt in een geïntegreerde zitbank, en details die bewust onzichtbaar blijven. In de slaapkamers en de kinderkamer loopt dezelfde lijn door, tot in een stapelbed in eiken. Een interieur dat niet om aandacht vraagt, maar het dagelijkse leven draagt.",
+      "Het maatwerk schrijnwerk verbindt keuken, eet- en leefruimte tot één geheel: een strakke kastenwand die zich terugtrekt, een eiland dat overloopt in een geïntegreerde zitbank, en details die bewust onzichtbaar blijven. Een interieur dat niet om aandacht vraagt, maar het dagelijkse leven draagt.",
     ],
     hero: "01",
     cover: "05",
@@ -108,7 +108,7 @@ export const projects: Project[] = [
       "Een uitbouw waarin binnen en buiten op elkaar aansluiten. Gevelbekleding, keuken in zwart eiken, eiken wandbekleding en maatkasten als één geheel.",
     beschrijving: [
       "Een uitbouw die de woning opent naar de tuin. Buiten staat een donkere gevelbekleding naast lichte baksteen; binnen geeft een eiken wandbekleding de ruimte warmte en samenhang. Grote glaspartijen laten het licht diep naar binnen vallen.",
-      "Het maatwerk is tot in de details op elkaar afgestemd: een keuken in zwart eiken met een donker natuurstenen werkblad, een bar met een geribbeld front en een tv-wand met open nissen. Donker en licht wisselen elkaar rustig af. Binnen en buiten lezen als één doordacht geheel.",
+      "Het maatwerk is tot in de details op elkaar afgestemd: een keuken in zwart eiken met een donker natuurstenen werkblad, een bar met een geribbeld front en een tv-wand met open nissen. Binnen en buiten lezen als één doordacht geheel.",
     ],
     hero: "02",
     cover: "01",
@@ -142,7 +142,7 @@ export const projects: Project[] = [
       "Een poolhouse met houten gevelbekleding en grote glaspartijen. Binnen een eiken wand en een bar met zwart werkblad.",
     beschrijving: [
       "Een poolhouse aan het zwembad, opgevat als een rustig paviljoen in de tuin. Een gevel in verticaal hout en grote glazen wanden laten het volume licht ogen en vervagen de grens tussen binnen en buiten.",
-      "Binnen loopt het eiken door over de wanden en omkadert het een bar met een zwart werkblad en open nissen. Onder het overdekte terras ontstaat een beschutte plek om te zitten, met zicht op het water. Een eenvoudig volume, met aandacht voor de lijnen en de aansluitingen.",
+      "Binnen loopt het eiken door over de wanden en omkadert het een bar met een zwart werkblad en open nissen. Onder het overdekte terras ontstaat een beschutte plek om te zitten, met zicht op het water. Een eenvoudig volume, met aandacht voor elke aansluiting.",
     ],
     hero: "01",
     cover: "03",
@@ -170,8 +170,8 @@ export const projects: Project[] = [
     description:
       "Keuken, schuifwanden en kastenwanden in licht eiken, gecombineerd met terrazzo. Toestellen en opbergruimte zijn volledig geïntegreerd.",
     beschrijving: [
-      "Een appartement in zachte, lichte tinten, waar elke ruimte rustig in de volgende overloopt. Licht eiken en terrazzo vormen samen een helder palet dat het daglicht weerkaatst en de ruimtes een kalme samenhang geeft.",
-      "De keuken zit achter een glazen wand, met eiken fronten, een werkblad en spatwand in terrazzo en open schappen die het geheel licht houden. Kastenwanden en schuifwanden zijn op maat ingepast, met een verlichte nis als zacht accent. Ook binnenin is aan alles gedacht: toestellen en afvalbakken verdwijnen volledig in het meubel.",
+      "Een appartement in zachte, lichte tinten. Licht eiken en terrazzo vormen samen een helder palet dat het daglicht weerkaatst en de ruimtes een kalme samenhang geeft.",
+      "De keuken zit achter een glazen wand, met eiken fronten, een werkblad en spatwand in terrazzo en open schappen die het geheel licht houden. Kast- en schuifwanden zijn op maat ingepast. Ook binnenin is aan alles gedacht: toestellen en afvalbakken verdwijnen volledig in het meubel.",
     ],
     hero: "01",
     cover: "01",
@@ -200,7 +200,7 @@ export const projects: Project[] = [
       "Kamerhoge kastenwanden met ingefreesde grepen, doorgetrokken tot een bureau op maat.",
     beschrijving: [
       "Kamerhoge kastenwanden die opgaan in de architectuur van de kamer. De fronten in een zachte, warme tint lopen strak door tot aan het plafond, met verticale grepen die in het front zijn ingefreesd en nauwelijks opvallen.",
-      "De kastenwand loopt over in een bureau op maat met een houten blad, zodat opbergen en werken één doorlopend geheel vormen. Een open kast met houten legplanken breekt het ritme en geeft de wand wat ademruimte. Maatwerk dat zich terugtrekt: rustig, functioneel en tot in de details afgewerkt.",
+      "De kastenwand loopt over in een bureau op maat met een houten blad, zodat opbergen en werken één doorlopend geheel vormen. Een open kast met houten legplanken breekt het ritme. Maatwerk dat zich terugtrekt: rustig, functioneel en tot in de details afgewerkt.",
     ],
     hero: "01",
     cover: "01",
@@ -227,8 +227,8 @@ export const projects: Project[] = [
     description:
       "Toog, achterbuffet, wandbekleding en vaste zitbanken voor een café. Gemaakt voor intensief dagelijks gebruik.",
     beschrijving: [
-      "Een café met een warme, huiselijke sfeer onder een houten balkenplafond. Een lange toog met een donker blad en houten fronten, en daarachter een buffet met verlichte nissen en open schappen voor glazen en flessen.",
-      "Het maatwerk is gemaakt voor intensief dagelijks gebruik, met robuuste materialen en kasten die achter de toog binnen handbereik liggen. Langs de wand lopen vaste zitbanken, met licht dat zacht over de wand strijkt. Wandbekleding en meubilair vormen één geheel, zodat de zaak rust uitstraalt, ook wanneer het druk is.",
+      "Een café met een warme, huiselijke sfeer onder een houten balkenplafond. Een lange toog met een donker blad en houten fronten, en daarachter een buffet met verlichte nissen.",
+      "Het maatwerk is gemaakt voor intensief dagelijks gebruik, met robuuste materialen en kasten die achter de toog binnen handbereik liggen. Langs de wand lopen vaste zitbanken. Wandbekleding en meubilair vormen één geheel, zodat de zaak rust uitstraalt, ook wanneer het druk is.",
     ],
     hero: "01",
     cover: "01",
