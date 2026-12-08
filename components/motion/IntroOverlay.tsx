@@ -46,7 +46,13 @@ export function IntroOverlay() {
     () => {
       const html = document.documentElement;
 
+      // Wordt ingevuld zodra de overslaan-listeners actief zijn. Ze MOETEN weg
+      // zodra de intro klaar is: de component blijft gemount (rendert dan null),
+      // dus zonder dit zou elke latere klik of Enter/spatie op de site geblokkeerd worden.
+      let removeListeners = () => {};
+
       const finish = () => {
+        removeListeners();
         html.classList.remove("intro-pending");
         announceDone();
         setGone(true);
@@ -96,10 +102,11 @@ export function IntroOverlay() {
       };
       window.addEventListener("pointerdown", skip);
       window.addEventListener("keydown", onKey);
-      return () => {
+      removeListeners = () => {
         window.removeEventListener("pointerdown", skip);
         window.removeEventListener("keydown", onKey);
       };
+      return removeListeners;
     },
     { scope: root },
   );
