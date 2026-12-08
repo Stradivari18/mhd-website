@@ -3,6 +3,7 @@ import { Picture } from "@/components/Picture";
 import { ProjectSpotlight } from "@/components/ProjectSpotlight";
 import { lightboxData } from "@/lib/lightbox";
 import { ArrowLink } from "@/components/ui";
+import { SlideInReveal } from "@/components/motion/SlideInReveal";
 import { Arrow } from "@/components/Logo";
 import { sortedProjects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -81,33 +82,34 @@ export default function Home() {
       </section>
 
       {/* 02 — Expertise op zwart, direct onder de hero */}
-      <section className="theme-dark" aria-labelledby="expertise-title">
+      <section className="theme-dark overflow-x-clip" aria-labelledby="expertise-title">
         <div className="wrap pt-[clamp(4rem,8vw,8rem)] pb-[clamp(4rem,7vw,7rem)]">
           <SectionHead id="expertise-title" label="Expertise" title="Drie disciplines, één handschrift" />
 
-          <div className="flex flex-col gap-[clamp(5rem,10vw,11rem)]">
-            <Link href={expertise[0].href} className="group grid-12 gap-y-10 items-end" data-reveal>
-              <div className="col-span-12 lg:col-span-7">
+          {/* Elk blok schuift apart in bij het scrollen (components/motion/useSlideInReveal.ts) */}
+          <SlideInReveal className="flex flex-col gap-[clamp(5rem,10vw,11rem)]">
+            <Link href={expertise[0].href} className="group grid-12 gap-y-10 items-end" data-slide-reveal>
+              <div className="col-span-12 lg:col-span-7" data-slide-media>
                 <Picture slug={expertise[0].slug} id={expertise[0].id} alt={expertise[0].alt} sizes="(min-width:1024px) 58vw, 100vw" ratio="4 / 3" zoom />
               </div>
               <Discipline {...expertise[0]} className="col-span-12 md:col-span-7 lg:col-span-5 lg:col-start-8 lg:pl-[clamp(0rem,2vw,2rem)]" />
             </Link>
 
-            <Link href={expertise[1].href} className="group grid-12 gap-y-10 items-end" data-reveal>
+            <Link href={expertise[1].href} className="group grid-12 gap-y-10 items-end" data-slide-reveal>
               <Discipline {...expertise[1]} className="col-span-12 md:col-span-7 lg:col-span-5 lg:col-start-1 order-2 lg:order-1" />
-              <div className="col-span-12 lg:col-span-7 lg:col-start-6 order-1 lg:order-2">
+              <div className="col-span-12 lg:col-span-7 lg:col-start-6 order-1 lg:order-2" data-slide-media>
                 <Picture slug={expertise[1].slug} id={expertise[1].id} alt={expertise[1].alt} sizes="(min-width:1024px) 58vw, 100vw" ratio="3 / 2" zoom />
               </div>
             </Link>
 
             {/* Totaalprojecten: zelfde opbouw als Interieur — foto links, tekst rechts */}
-            <Link href={expertise[2].href} className="group grid-12 gap-y-10 items-end" data-reveal>
-              <div className="col-span-12 lg:col-span-7">
+            <Link href={expertise[2].href} className="group grid-12 gap-y-10 items-end" data-slide-reveal>
+              <div className="col-span-12 lg:col-span-7" data-slide-media>
                 <Picture slug={expertise[2].slug} id={expertise[2].id} alt={expertise[2].alt} sizes="(min-width:1024px) 58vw, 100vw" ratio="4 / 3" zoom focus="50% 60%" />
               </div>
               <Discipline {...expertise[2]} className="col-span-12 md:col-span-7 lg:col-span-5 lg:col-start-8 lg:pl-[clamp(0rem,2vw,2rem)]" />
             </Link>
-          </div>
+          </SlideInReveal>
         </div>
       </section>
 
@@ -162,10 +164,10 @@ function SectionHead({ id, label, title, count }: { id: string; label: string; t
 function Discipline({ no, title, text, className = "" }: { no: string; title: string; text: string; className?: string }) {
   return (
     <div className={className}>
-      <p className="t-label text-accent t-num mb-6">{no}</p>
-      <h3 className="t-caps !tracking-[0.08em] text-[min(clamp(1.5rem,2.6vw,2.25rem),6.5vw)] leading-[1.15]">{title}</h3>
-      <p className="text-grey mt-5">{text}</p>
-      <span className="arrow-link mt-8">
+      <p className="t-label text-accent t-num mb-6" data-slide-item>{no}</p>
+      <h3 data-slide-item className="t-caps !tracking-[0.08em] text-[min(clamp(1.5rem,2.6vw,2.25rem),6.5vw)] leading-[1.15]">{title}</h3>
+      <p className="text-grey mt-5" data-slide-item>{text}</p>
+      <span className="arrow-link mt-8" data-slide-item>
         <span className="label">Bekijk {title.toLowerCase()}</span>
         <Arrow />
       </span>

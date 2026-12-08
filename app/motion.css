@@ -100,3 +100,11 @@ html.intro-pending .hero-zoom img { animation-play-state: paused; }
   html.intro-pending { overflow: auto; }
   html.intro-pending .intro-overlay { display: none; }
 }
+
+/* ---------- Slide-in reveal (components/motion/useSlideInReveal.ts) ---------
+   De zoom binnenin het fotokader gebruikt de aparte CSS-eigenschap `scale`.
+   De hover-zoom gebruikt `transform`; de browser combineert ze, dus beide
+   werken samen zonder te botsen. GSAP stuurt enkel --slide-scale. */
+
+[data-slide-media] img { scale: var(--slide-scale, 1); }
+[data-slide-media] { will-change: transform, clip-path; }
