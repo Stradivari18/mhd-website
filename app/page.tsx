@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Picture } from "@/components/Picture";
 import { ProjectSpotlight } from "@/components/ProjectSpotlight";
+import { ProjectHashOpener } from "@/components/LightboxTrigger";
 import { lightboxData } from "@/lib/lightbox";
 import { ArrowLink } from "@/components/ui";
 import { SlideInReveal } from "@/components/motion/SlideInReveal";
@@ -49,6 +50,7 @@ const expertise = [
 
 export default function Home() {
   const spotlight = sortedProjects.find((p) => p.spotlight) ?? sortedProjects[0];
+  const spotlightData = lightboxData(spotlight, { detail: true });
 
   return (
     <>
@@ -122,7 +124,8 @@ export default function Home() {
             <h2 id="selected-title" className="t-h2 mt-6">Geselecteerd project</h2>
           </div>
           <div data-reveal>
-            <ProjectSpotlight data={{ ...lightboxData(spotlight, { link: true }), href: `/projecten/${spotlight.slug}/` }} />
+            <ProjectSpotlight data={{ ...spotlightData, href: `/projecten/#${spotlight.slug}` }} />
+            <ProjectHashOpener items={[spotlightData]} />
           </div>
           <div className="mt-[clamp(4rem,8vw,8rem)] flex justify-end" data-reveal>
             <ArrowLink href="/projecten/">Bekijk alle projecten</ArrowLink>

@@ -10,7 +10,9 @@ type Data = Omit<LightboxData, "index">;
 /**
  * "Geselecteerd project": één groot beeld in het midden, links en rechts kleinere
  * beelden van de vorige en volgende foto. Klik op een zijbeeld (of de pijlen, of swipe)
- * om door het project te gaan; klik op het grote beeld om het schermvullend te bekijken.
+ * om door het project te gaan. Klik op het grote beeld of op "Bekijk project" om de
+ * projectweergave te openen (foto's + toelichting), op de foto waar je nu bent.
+ * Welk project hier staat, bepaal je met `spotlight: true` in content/projects.ts.
  */
 export function ProjectSpotlight({ data }: { data: Data & { href: string } }) {
   const [index, setIndex] = useState(0);
@@ -19,6 +21,7 @@ export function ProjectSpotlight({ data }: { data: Data & { href: string } }) {
   const at = (i: number) => data.images[(i + n) % n];
   const go = (d: number) => setIndex((i) => (i + d + n) % n);
   const cur = at(index);
+  const openProject = () => openLightbox({ ...data, index });
   const prev = at(index - 1);
   const next = at(index + 1);
 
@@ -57,8 +60,8 @@ export function ProjectSpotlight({ data }: { data: Data & { href: string } }) {
 
         <button
           type="button"
-          onClick={() => openLightbox({ ...data, index })}
-          aria-label={`Bekijk foto schermvullend: ${cur.alt}`}
+          onClick={openProject}
+          aria-label={`Bekijk project: ${data.title}`}
           aria-haspopup="dialog"
           className="group col-span-12 lg:col-span-8 lg:col-start-3 relative block aspect-[3/2] overflow-hidden bg-[color-mix(in_srgb,var(--fg)_6%,var(--bg))] cursor-zoom-in"
         >
@@ -89,14 +92,24 @@ export function ProjectSpotlight({ data }: { data: Data & { href: string } }) {
             <button type="button" onClick={() => go(-1)} aria-label="Vorige foto" className="w-11 h-11 inline-flex items-center justify-center opacity-70 hover:opacity-100 transition-opacity">
               <Arrow className="rotate-180" />
             </button>
-            <span className="t-label t-num text-grey w-[5.5ch] text-center" aria-live="polite">
+            <span className="t-label t-num text-grey whitespace-nowrap min-w-[7ch] text-center" aria-live="polite">
               {String(index + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
             </span>
             <button type="button" onClick={() => go(1)} aria-label="Volgende foto" className="w-11 h-11 inline-flex items-center justify-center opacity-70 hover:opacity-100 transition-opacity">
               <Arrow />
             </button>
           </div>
-          <Link href={data.href} className="arrow-link">
+          <Link
+            href={data.href}
+            className="arrow-link"
+            aria-haspopup="dialog"
+            onClick={(e) => {
+              // Ctrl/Cmd-klik of middelklik: gewoon de link volgen (projectenpagina met #slug)
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              openProject();
+            }}
+          >
             <span className="label">Bekijk project</span>
             <Arrow />
           </Link>
