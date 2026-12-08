@@ -1,0 +1,52 @@
+/* ==========================================================================
+   MHD — motion
+   Alle scroll-effecten op één plaats. Een effect gebruik je door een class
+   toe te voegen in de pagina; de werking zelf staat enkel hier.
+
+   Techniek: native CSS scroll-driven animations (animation-timeline).
+   Geen JavaScript, geen library. Browsers die dit niet kennen en bezoekers
+   met "minder beweging" zien gewoon de statische pagina.
+   ========================================================================== */
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* ---------- #1 Scroll-zoom hero ---------------------------------------
+       Terwijl je de eerste schermhoogte scrolt:
+       - de foto zoomt traag in (1 → 1,08)
+       - de tekst schuift trager mee omhoog en vervaagt
+       Gebruik: .motion-hero-media op het beeldkader, .motion-hero-text op de tekst. */
+
+    .motion-hero-media {
+      animation: motion-hero-zoom linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 90vh;
+      transform-origin: 50% 60%;
+      will-change: transform;
+    }
+
+    .motion-hero-text {
+      animation: motion-hero-text linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 60vh;
+      will-change: transform, opacity;
+    }
+
+    @keyframes motion-hero-zoom {
+      to { transform: scale(1.08); }
+    }
+
+    @keyframes motion-hero-text {
+      to { transform: translate3d(0, 18vh, 0); opacity: 0; }
+    }
+
+    /* Op gsm de helft van de beweging: rustiger op een klein scherm */
+    @media (max-width: 767px) {
+      @keyframes motion-hero-zoom {
+        to { transform: scale(1.04); }
+      }
+      @keyframes motion-hero-text {
+        to { transform: translate3d(0, 9vh, 0); opacity: 0; }
+      }
+    }
+  }
+}

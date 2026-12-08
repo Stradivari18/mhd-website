@@ -61,10 +61,10 @@ export default function Home() {
           priority
           ratio="none"
           focus="38% 50%"
-          className="!absolute inset-0 h-full hero-shade hero-shade--fade hero-zoom"
+          className="!absolute inset-0 h-full hero-shade hero-shade--fade hero-zoom motion-hero-media"
         />
         <div className="relative z-10 h-full wrap flex flex-col justify-end pb-[clamp(2.5rem,6vw,5.5rem)]">
-          <div className="grid-12 gap-y-8 items-end">
+          <div className="grid-12 gap-y-8 items-end motion-hero-text">
             <div className="col-span-12 lg:col-span-8">
               <p className="t-label rule text-[#f2efe9]/80 mb-7">{site.name}</p>
               <h1 id="hero-title" className="t-h1 t-caps !tracking-[0.07em] text-[#f2efe9] max-w-[16ch]">

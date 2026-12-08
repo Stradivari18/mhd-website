@@ -242,7 +242,8 @@
       linear-gradient(0deg, #0b0b0b 0%, rgba(11, 11, 11, 0.88) 14%, rgba(11, 11, 11, 0.4) 42%, rgba(11, 11, 11, 0) 68%);
   }
   .hero-zoom img { animation: hero-in 2600ms var(--ease-out-soft) both; }
-  @keyframes hero-in { from { transform: scale(1.06); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  /* Enkel een zachte zoom: de foto is meteen zichtbaar, zodat ze niet trager laadt (LCP) */
+  @keyframes hero-in { from { transform: scale(1.06); } to { transform: scale(1); } }
 
   /* ---------- animaties ---------------------------------------------------- */
 
