@@ -42,8 +42,9 @@ export function ProjectGrid({ projects, layout = "index" }: { projects: Project[
     <ul className="grid-12 gap-y-[clamp(4rem,8vw,9rem)]">
       {projects.map((p, i) => {
         let slot = pattern[i % pattern.length];
-        // Te kleine bronfoto voor een beeldvullende uitsnede? Dan een rustiger, smaller formaat.
-        if (slot.shape === "wide" && projectImage(p.slug, p.cover).width < 1800) slot = NARROW_FALLBACK;
+        // Te kleine bronfoto voor een beeldvullende uitsnede, of project met `smal`?
+        // Dan een rustiger, smaller en gecentreerd formaat.
+        if (slot.shape === "wide" && (p.smal || projectImage(p.slug, p.cover).width < 1800)) slot = NARROW_FALLBACK;
         return (
           <li key={p.slug} className={`col-span-12 ${slot.cls}`} data-reveal>
             <ProjectCard project={p} index={p.order} shape={slot.shape} sizes={slot.sizes} />

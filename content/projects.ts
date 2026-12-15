@@ -59,6 +59,8 @@ export type Project = {
   featured: boolean;
   /** Het project dat als "Geselecteerd project" op de homepage staat (slechts één) */
   spotlight?: boolean;
+  /** Nooit beeldvullend in het projectenoverzicht: smaller en gecentreerd */
+  smal?: boolean;
   location?: string;
   year?: number;
   scope?: string[];
@@ -376,6 +378,7 @@ export const projects: Project[] = [
     coverPortrait: "02",
     order: 11,
     featured: false,
+    smal: true,
     scope: ["Buitenkeuken"],
     gallery: [
       { id: "01", alt: "Buitenkeuken met barbecue en kamado op het terras" },
