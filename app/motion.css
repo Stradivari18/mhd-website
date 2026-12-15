@@ -122,9 +122,8 @@ html.intro-pending .hero-zoom img { animation-play-state: paused; }
   --sk-in-opacity: 0.6;
   --sk-out: #2b2722;           /* lijnkleur BUITEN de foto */
   --sk-out-opacity: 0.75;
-  --sk-draw: 1200ms;           /* duur van het "tekenen" */
-  --sk-photo-delay: 750ms;     /* render verschijnt zoveel na de start */
-  --sk-photo-duration: 1100ms;
+  --sk-draw: 1600ms;           /* duur van het "tekenen" */
+  --sk-draw-delay: 300ms;      /* pauze nadat de foto in beeld is, voor het tekenen start */
 
   position: relative;
 }
@@ -161,29 +160,11 @@ html.intro-pending .hero-zoom img { animation-play-state: paused; }
 .sketch-step__clip { position: absolute; inset: 0; z-index: 2; overflow: clip; pointer-events: none; }
 .sketch--in { background: var(--sk-in); opacity: var(--sk-in-opacity); }
 
-/* Animatie: enkel met JavaScript; bij "minder beweging" zet het script meteen .is-drawn */
+/* Animatie: de foto staat er al (gewone reveal); de schets tekent zich er daarna
+   van rechtsboven overheen. Enkel met JavaScript; bij "minder beweging" zet het
+   script meteen .is-drawn. */
 .js .sketch-step .sketch {
   clip-path: circle(0% at 100% 0%);
-  transition: clip-path var(--sk-draw) cubic-bezier(0.45, 0, 0.2, 1);
+  transition: clip-path var(--sk-draw) cubic-bezier(0.45, 0, 0.2, 1) var(--sk-draw-delay);
 }
 .js .sketch-step.is-drawn .sketch { clip-path: circle(150% at 100% 0%); }
-
-/* Tijdens het tekenen: lijnen op de (nog lege) foto in grafiet, als op papier */
-.js .sketch-step .sketch--in {
-  background: var(--sk-out);
-  opacity: var(--sk-out-opacity);
-  transition: clip-path var(--sk-draw) cubic-bezier(0.45, 0, 0.2, 1),
-    background-color var(--sk-photo-duration) ease var(--sk-photo-delay),
-    opacity var(--sk-photo-duration) ease var(--sk-photo-delay);
-}
-.js .sketch-step.is-drawn .sketch--in { background: var(--sk-in); opacity: var(--sk-in-opacity); }
-
-/* De render verschijnt na de schets (wint van de gewone data-reveal van de foto) */
-.js .sketch-step .media { background: transparent; }
-.js .sketch-step:not(.is-drawn) [data-reveal-media] img { opacity: 0; transform: scale(1.04); }
-.js .sketch-step.is-drawn [data-reveal-media] img {
-  opacity: 1;
-  transform: none;
-  transition: opacity var(--sk-photo-duration) ease var(--sk-photo-delay),
-    transform calc(var(--sk-photo-duration) + 400ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--sk-photo-delay);
-}

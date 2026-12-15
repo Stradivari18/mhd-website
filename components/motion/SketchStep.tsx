@@ -12,9 +12,8 @@ import { BASE_PATH } from "@/lib/basePath";
      .sketch--in   crème, OP de foto, in een container die exact de foto bijsnijdt
    Zo wisselt de lijnkleur precies op de fotorand.
 
-   Animatie (geen scroll-sturing): zodra de foto voor de helft in beeld is,
-   "tekent" de schets zich van rechtsboven naar de foto (in grafiet, als op papier),
-   daarna verschijnt de render en kleuren de lijnen op de foto naar crème.
+   Animatie (geen scroll-sturing): de foto staat er al; zodra ze voor de helft
+   in beeld is, "tekent" de schets zich van rechtsboven over de foto en de achtergrond.
    Speelt één keer. Bij "minder beweging" of zonder JavaScript: meteen de eindtoestand.
 
    Positie, grootte, kleur, opacity en timing: CSS-variabelen in app/motion.css → .sketch-step
