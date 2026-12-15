@@ -33,7 +33,7 @@ export const SKETCH = {
   WIDTH: 1000,
   HEIGHT: 746,
   /** Duur van het tekenen (ms) */
-  DURATION: 4800,
+  DURATION: 3200,
   /** Pauze voor het tekenen start (ms) */
   DELAY: 300,
   /** Start wanneer dit deel van de foto zichtbaar is (0–1) */

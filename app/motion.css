@@ -115,8 +115,8 @@ html.intro-pending .hero-zoom img { animation-play-state: paused; }
    Negatief = buiten de foto. */
 
 .sketch-step {
-  --sk-w: 85%;                 /* breedte van de schets */
-  --sk-right: -28%;            /* hoe ver de schets rechts buiten de foto loopt */
+  --sk-w: 105%;                /* breedte van de schets */
+  --sk-right: -50%;            /* hoe ver de schets rechts buiten de foto loopt */
   --sk-top: -25%;              /* hoe ver de schets boven de foto uitsteekt */
   --sk-in: #f2efe9;            /* lijnkleur OP de foto */
   --sk-in-opacity: 0.6;
