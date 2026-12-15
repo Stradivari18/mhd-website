@@ -13,7 +13,10 @@
  * Een stap toevoegen of verwijderen: voeg een object toe of haal er een weg.
  * De layout (foto afwisselend links en rechts) past zich vanzelf aan.
  *
- * ⚠️ Voorlopige foto's: stap 01, 03, 04 en 05 hergebruiken bestaande atelierfoto's,
+ * Stap 01 toont de render van een bar met de potloodschets erover (veld `schets`).
+ * Positie, grootte, kleur en opacity van de schets: app/motion.css → .sketch-step.
+ *
+ * ⚠️ Voorlopige foto's: stap 03, 04 en 05 hergebruiken bestaande atelierfoto's,
  * stap 02 een detail uit het project "Residentie in kalk en eik". Te vervangen door MHD.
  */
 
@@ -24,6 +27,10 @@ export type Stap = {
   /** Bestandsnaam in fotos/over-ons/ zonder extensie */
   foto: string;
   alt: string;
+  /** Eigen beeldverhouding (standaard 16 / 10), bv. "4 / 5" voor een staande foto */
+  verhouding?: string;
+  /** Toon de potloodschets uit public/images/over-ons-schets/ over en naast de foto */
+  schets?: boolean;
 };
 
 export const werkwijze: Stap[] = [
@@ -33,7 +40,9 @@ export const werkwijze: Stap[] = [
     tekst:
       "Elk project begint op tekentafel en scherm. We vertalen uw wensen en de afmetingen ter plaatse naar een nauwkeurige technische tekening, en zetten die om in een digitaal ontwerp waarin elk onderdeel tot op de millimeter vastligt.",
     foto: "stap-01",
-    alt: "Twee vakmensen van MHD overleggen aan de werkbank in het atelier",
+    alt: "Afgewerkte render van een bar met eiken balken, natuurstenen toog en rotan barkrukken",
+    verhouding: "4 / 5",
+    schets: true,
   },
   {
     nummer: "02",

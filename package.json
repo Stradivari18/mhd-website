@@ -5,9 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "images": "node scripts/images.mjs",
-    "build": "node scripts/images.mjs && next build && node scripts/postbuild.mjs",
+    "build": "node scripts/images.mjs && node scripts/schets-lijnen.mjs && next build && node scripts/postbuild.mjs",
     "start": "npx serve out",
-    "lint": "eslint"
+    "lint": "eslint",
+    "images:schets": "node scripts/schets-lijnen.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

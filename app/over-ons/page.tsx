@@ -1,4 +1,5 @@
 import { Picture } from "@/components/Picture";
+import { SketchStep } from "@/components/motion/SketchStep";
 import { ArrowLink } from "@/components/ui";
 import { site } from "@/content/site";
 import { werkwijze } from "@/content/werkwijze";
@@ -55,7 +56,7 @@ export default function AboutPage() {
       </section>
 
       {/* Zo werken we — de stappen uit content/werkwijze.ts, afwisselend beeld links en rechts */}
-      <section className="theme-light" aria-labelledby="steps-title">
+      <section className="theme-light overflow-x-clip" aria-labelledby="steps-title">
         <div className="wrap py-[var(--section)]">
           <div className="grid-12 gap-y-6 items-end mb-[clamp(4rem,8vw,8rem)]" data-reveal>
             <p className="col-span-12 lg:col-span-3 t-label rule text-accent">Zo werken we</p>
@@ -66,10 +67,27 @@ export default function AboutPage() {
             {werkwijze.map((st, i) => {
               const flip = i % 2 === 1;
               return (
-                <li key={st.nummer} className="grid-12 gap-y-8 items-center" data-reveal>
-                  <div className={`col-span-12 lg:col-span-7 ${flip ? "lg:col-start-6 lg:order-2" : ""}`}>
-                    <Picture slug="over-ons" id={st.foto} alt={st.alt} sizes="(min-width:1024px) 58vw, 100vw" ratio={STEP_RATIO} />
-                  </div>
+                <li
+                  key={st.nummer}
+                  // Stap met schets: extra ruimte erboven zodat de schets niet in de sectietitel komt
+                  className={`grid-12 gap-y-8 items-center ${st.schets ? "pt-[clamp(1.5rem,4vw,2.5rem)] lg:pt-0 lg:mt-[clamp(4rem,8vw,8.5rem)]" : ""}`}
+                  data-reveal
+                >
+                  {st.schets ? (
+                    <SketchStep className={`col-span-12 sm:col-span-10 md:col-span-8 lg:col-span-5 ${flip ? "lg:col-start-8 lg:order-2" : ""}`}>
+                      <Picture
+                        slug="over-ons"
+                        id={st.foto}
+                        alt={st.alt}
+                        sizes="(min-width:1024px) 40vw, (min-width:768px) 66vw, 100vw"
+                        ratio={st.verhouding ?? STEP_RATIO}
+                      />
+                    </SketchStep>
+                  ) : (
+                    <div className={`col-span-12 lg:col-span-7 ${flip ? "lg:col-start-6 lg:order-2" : ""}`}>
+                      <Picture slug="over-ons" id={st.foto} alt={st.alt} sizes="(min-width:1024px) 58vw, 100vw" ratio={st.verhouding ?? STEP_RATIO} />
+                    </div>
+                  )}
                   <div className={`col-span-12 md:col-span-8 lg:col-span-4 ${flip ? "lg:col-start-1 lg:order-1" : "lg:col-start-9"}`}>
                     <span className="t-label text-accent t-num">{st.nummer}</span>
                     <h3 className="mt-5 t-caps !tracking-[0.1em] text-[clamp(1.375rem,2vw,1.875rem)] leading-[1.2]">{st.titel}</h3>

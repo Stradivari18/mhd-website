@@ -108,3 +108,82 @@ html.intro-pending .hero-zoom img { animation-play-state: paused; }
 
 [data-slide-media] img { scale: var(--slide-scale, 1); }
 [data-slide-media] { will-change: transform, clip-path; }
+
+/* ---------- Foto met potloodschets (components/motion/SketchStep.tsx) --------
+   Alles bijsturen via de variabelen hieronder.
+   Percentages: breedte en "rechts" t.o.v. de fotobreedte, "boven" t.o.v. de fotohoogte.
+   Negatief = buiten de foto. */
+
+.sketch-step {
+  --sk-w: 85%;                 /* breedte van de schets */
+  --sk-right: -28%;            /* hoe ver de schets rechts buiten de foto loopt */
+  --sk-top: -25%;              /* hoe ver de schets boven de foto uitsteekt */
+  --sk-in: #f2efe9;            /* lijnkleur OP de foto */
+  --sk-in-opacity: 0.6;
+  --sk-out: #2b2722;           /* lijnkleur BUITEN de foto */
+  --sk-out-opacity: 0.75;
+  --sk-draw: 1200ms;           /* duur van het "tekenen" */
+  --sk-photo-delay: 750ms;     /* render verschijnt zoveel na de start */
+  --sk-photo-duration: 1100ms;
+
+  position: relative;
+}
+
+/* Tablet en mobiel: kleiner, enkel licht naar boven uitstekend, niet zijwaarts */
+@media (max-width: 1023.98px) {
+  .sketch-step { --sk-w: 72%; --sk-right: 0%; --sk-top: -9%; }
+}
+
+.sketch {
+  position: absolute;
+  right: var(--sk-right);
+  top: var(--sk-top);
+  width: var(--sk-w);
+  aspect-ratio: 1000 / 746;
+  pointer-events: none;
+  /* schets × zachte uitloop links/rechts × zachte uitloop boven/onder */
+  -webkit-mask-image: var(--sk-img),
+    linear-gradient(to right, transparent 0%, #000 30%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 60%, transparent 100%);
+  mask-image: var(--sk-img),
+    linear-gradient(to right, transparent 0%, #000 30%, #000 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 60%, transparent 100%);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.sketch--out { z-index: 0; background: var(--sk-out); opacity: var(--sk-out-opacity); }
+.sketch-step__photo { position: relative; z-index: 1; }
+.sketch-step__clip { position: absolute; inset: 0; z-index: 2; overflow: clip; pointer-events: none; }
+.sketch--in { background: var(--sk-in); opacity: var(--sk-in-opacity); }
+
+/* Animatie: enkel met JavaScript; bij "minder beweging" zet het script meteen .is-drawn */
+.js .sketch-step .sketch {
+  clip-path: circle(0% at 100% 0%);
+  transition: clip-path var(--sk-draw) cubic-bezier(0.45, 0, 0.2, 1);
+}
+.js .sketch-step.is-drawn .sketch { clip-path: circle(150% at 100% 0%); }
+
+/* Tijdens het tekenen: lijnen op de (nog lege) foto in grafiet, als op papier */
+.js .sketch-step .sketch--in {
+  background: var(--sk-out);
+  opacity: var(--sk-out-opacity);
+  transition: clip-path var(--sk-draw) cubic-bezier(0.45, 0, 0.2, 1),
+    background-color var(--sk-photo-duration) ease var(--sk-photo-delay),
+    opacity var(--sk-photo-duration) ease var(--sk-photo-delay);
+}
+.js .sketch-step.is-drawn .sketch--in { background: var(--sk-in); opacity: var(--sk-in-opacity); }
+
+/* De render verschijnt na de schets (wint van de gewone data-reveal van de foto) */
+.js .sketch-step .media { background: transparent; }
+.js .sketch-step:not(.is-drawn) [data-reveal-media] img { opacity: 0; transform: scale(1.04); }
+.js .sketch-step.is-drawn [data-reveal-media] img {
+  opacity: 1;
+  transform: none;
+  transition: opacity var(--sk-photo-duration) ease var(--sk-photo-delay),
+    transform calc(var(--sk-photo-duration) + 400ms) cubic-bezier(0.2, 0.7, 0.2, 1) var(--sk-photo-delay);
+}
