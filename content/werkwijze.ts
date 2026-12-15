@@ -16,7 +16,9 @@
  * Stap 01 toont de render van een bar met de potloodschets erover (veld `schets`).
  * Positie, grootte, kleur en opacity van de schets: app/motion.css → .sketch-step.
  *
- * ⚠️ Voorlopige foto's: stap 03, 04 en 05 hergebruiken bestaande atelierfoto's,
+ * Stap 05 toont de afgewerkte bar (staand, 4 / 5).
+ *
+ * ⚠️ Voorlopige foto's: stap 03 en 04 hergebruiken bestaande atelierfoto's,
  * stap 02 een detail uit het project "Residentie in kalk en eik". Te vervangen door MHD.
  */
 
@@ -74,6 +76,7 @@ export const werkwijze: Stap[] = [
     tekst:
       "De plaatsing gebeurt door ons eigen team. Dezelfde mensen die uw project zien ontstaan, werken het bij u af. Van eerste schets tot laatste detail blijft alles in eigen handen: van A tot Z inhouse.",
     foto: "stap-05",
-    alt: "Gezin aan een bar op maat met eiken wandbekleding",
+    alt: "Afgewerkte bar met natuurstenen toog, eiken lamellen en rotan barkrukken onder eiken balken",
+    verhouding: "4 / 5",
   },
 ];

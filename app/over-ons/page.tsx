@@ -84,8 +84,21 @@ export default function AboutPage() {
                       />
                     </SketchStep>
                   ) : (
-                    <div className={`col-span-12 lg:col-span-7 ${flip ? "lg:col-start-6 lg:order-2" : ""}`}>
-                      <Picture slug="over-ons" id={st.foto} alt={st.alt} sizes="(min-width:1024px) 58vw, 100vw" ratio={st.verhouding ?? STEP_RATIO} />
+                    // Eigen (staande) verhouding: smallere kolom, zoals stap 01
+                    <div
+                      className={
+                        st.verhouding
+                          ? `col-span-12 sm:col-span-10 md:col-span-8 lg:col-span-5 ${flip ? "lg:col-start-8 lg:order-2" : ""}`
+                          : `col-span-12 lg:col-span-7 ${flip ? "lg:col-start-6 lg:order-2" : ""}`
+                      }
+                    >
+                      <Picture
+                        slug="over-ons"
+                        id={st.foto}
+                        alt={st.alt}
+                        sizes={st.verhouding ? "(min-width:1024px) 40vw, (min-width:768px) 66vw, 100vw" : "(min-width:1024px) 58vw, 100vw"}
+                        ratio={st.verhouding ?? STEP_RATIO}
+                      />
                     </div>
                   )}
                   <div className={`col-span-12 md:col-span-8 lg:col-span-4 ${flip ? "lg:col-start-1 lg:order-1" : "lg:col-start-9"}`}>
