@@ -5,6 +5,10 @@
  *   Uit:    public/images/projecten/<project-slug>/<NN>-<breedte>.webp
  *           content/images.generated.json   (afmetingen + beschikbare breedtes)
  *
+ * Projectfoto's krijgen een vaste kleurtint (warm, olijfgroen, zoals "Carport in eiken"):
+ * zie scripts/kleurtint.mjs. Mappen in ZONDER_TINT blijven ongewijzigd. Wijzig je de tint,
+ * dan worden alle foto's vanzelf opnieuw gemaakt.
+ *
  * Gebruik:  npm run images
  * Wordt ook automatisch uitgevoerd vóór `npm run build`. Reeds bestaande bestanden
  * worden overgeslagen; gebruik `npm run images -- --force` om alles opnieuw te maken.
@@ -12,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { LOOK, applyLook } from "./kleurtint.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, "$1")), "..");
 const SRC = path.join(ROOT, "fotos");
@@ -19,7 +24,23 @@ const OUT = path.join(ROOT, "public", "images", "projecten");
 const MANIFEST = path.join(ROOT, "content", "images.generated.json");
 const WIDTHS = [640, 1280, 1920, 2560];
 const QUALITY = 78;
-const force = process.argv.includes("--force");
+/** Mappen zonder kleurtint (geen projectfoto's) */
+const ZONDER_TINT = new Set(["over-ons"]);
+
+// Tint gewijzigd sinds de vorige keer? Dan alles opnieuw maken.
+const LOOK_STAMP = path.join(OUT, ".kleurtint.json");
+const lookJson = JSON.stringify(LOOK);
+const lookChanged = !fs.existsSync(LOOK_STAMP) || fs.readFileSync(LOOK_STAMP, "utf8") !== lookJson;
+const force = process.argv.includes("--force") || lookChanged;
+
+/** Verkleint (en kleurt) één foto naar WebP */
+async function render(file, width, tint, target) {
+  const img = sharp(file).rotate().resize({ width });
+  if (!tint) return img.webp({ quality: QUALITY, effort: 5 }).toFile(target);
+  const { data, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  applyLook(data, info.channels);
+  return sharp(data, { raw: info }).webp({ quality: QUALITY, effort: 5 }).toFile(target);
+}
 
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
 
@@ -51,7 +72,7 @@ for (const slug of fs.readdirSync(SRC).sort()) {
     for (const width of unique) {
       const target = path.join(outDir, `${id}-${width}.webp`);
       if (!force && fs.existsSync(target)) continue;
-      await sharp(path.join(dir, file)).rotate().resize({ width }).webp({ quality: QUALITY, effort: 5 }).toFile(target);
+      await render(path.join(dir, file), width, !ZONDER_TINT.has(slug), target);
       made++;
     }
     manifest[slug][id] = { width: w, height: h, widths: unique };
@@ -65,7 +86,11 @@ fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1) + "\n");
 const og = path.join(ROOT, "public", "og.jpg");
 const ogSrc = path.join(SRC, "residentie-kalk-en-eik", "01.jpg");
 if (fs.existsSync(ogSrc) && (force || !fs.existsSync(og))) {
-  await sharp(ogSrc).rotate().resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82, mozjpeg: true }).toFile(og);
+  const { data, info } = await sharp(ogSrc).rotate().resize(1200, 630, { fit: "cover" }).raw().toBuffer({ resolveWithObject: true });
+  applyLook(data, info.channels);
+  await sharp(data, { raw: info }).jpeg({ quality: 82, mozjpeg: true }).toFile(og);
 }
+
+fs.writeFileSync(LOOK_STAMP, lookJson);
 
 console.log(`Afbeeldingen klaar — ${made} bestanden aangemaakt.`);
