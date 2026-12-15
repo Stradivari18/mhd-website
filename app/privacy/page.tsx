@@ -10,7 +10,7 @@ export const metadata = pageMeta({
 });
 
 export default function PrivacyPage() {
-  // Tekst overgenomen van de bestaande website; aanpasbaar in content/privacy.html
+  // Tekst aanpasbaar in content/privacy.html (laat wijzigingen nalezen door MHD)
   const html = fs.readFileSync(path.join(process.cwd(), "content", "privacy.html"), "utf8");
   return (
     <section className="theme-light wrap pt-[clamp(4rem,10vw,10rem)] pb-[var(--section)]">
