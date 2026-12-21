@@ -42,11 +42,21 @@ export function Header() {
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(href);
 
+  // Logo op de homepage zelf: niet opnieuw laden, maar vlot terug naar boven scrollen.
+  const onLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname !== "/" || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    setOpen(false);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (window.location.hash) history.replaceState(null, "", window.location.pathname + window.location.search);
+  };
+
   return (
     <>
       <header className={`site-header theme-dark ${compact ? "is-compact" : ""}`}>
         <div className="wrap site-header__bar">
-          <Link href="/" className="site-logo" aria-label={`${site.name} — home`}>
+          <Link href="/" className="site-logo" aria-label={`${site.name} — home`} onClick={onLogoClick}>
             <Logo />
           </Link>
 
