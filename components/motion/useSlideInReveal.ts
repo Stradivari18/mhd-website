@@ -41,6 +41,9 @@ export const SLIDE = {
   TEXT_STAGGER: 0.1,
   TEXT_DURATION: 0.8,
   TEXT_EASE: "power3.out",
+
+  /** Zo lang wachten we maximaal op een foto die nog laadt, voor we toch inschuiven (ms) */
+  IMAGE_WAIT: 800,
 };
 
 const CLIP_OPEN = "inset(0% 0% 0% 0%)";
@@ -51,7 +54,11 @@ function setupBlock(block: HTMLElement, mode: Mode) {
   const media = block.querySelector<HTMLElement>("[data-slide-media]");
   const items = Array.from(block.querySelectorAll<HTMLElement>("[data-slide-item]"));
   if (!media) return;
-  const img = media.querySelector<HTMLElement>("img");
+  const img = media.querySelector<HTMLImageElement>("img");
+
+  // De foto's staan net onder de hero: meteen laden in plaats van "lazy", zodat ze er
+  // zijn tegen dat het blok inschuift (anders schuift soms een leeg kader binnen).
+  if (img && img.loading === "lazy") img.loading = "eager";
 
   // Aan welke kant staat de foto? data-side wint, anders meten we het.
   let side = block.dataset.side as "left" | "right" | undefined;
@@ -76,6 +83,7 @@ function setupBlock(block: HTMLElement, mode: Mode) {
   let tl: gsap.core.Timeline | null = null;
 
   const reset = () => {
+    waiting++; // een wachtende start annuleren
     tl?.kill();
     tl = null;
     gsap.set(media, hidden.media);
@@ -91,7 +99,22 @@ function setupBlock(block: HTMLElement, mode: Mode) {
     gsap.set(items, { x: 0, y: 0, opacity: 1 });
   };
 
+  let waiting = 0;
+
+  /** Wacht tot de foto geladen én gedecodeerd is (max SLIDE.IMAGE_WAIT), dan pas starten. */
   const play = () => {
+    if (img && !(img.complete && img.naturalWidth > 0)) {
+      const token = ++waiting;
+      const timeout = new Promise((r) => setTimeout(r, SLIDE.IMAGE_WAIT));
+      Promise.race([img.decode().catch(() => {}), timeout]).then(() => {
+        if (token === waiting) start();
+      });
+      return;
+    }
+    start();
+  };
+
+  const start = () => {
     tl?.kill();
     const duration = mode === "desktop" ? SLIDE.MEDIA_DURATION : SLIDE.MEDIA_DURATION_MOBILE;
     tl = gsap.timeline();
