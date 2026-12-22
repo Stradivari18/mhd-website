@@ -3,16 +3,14 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { projectImage } from "@/lib/images";
-import { LOGO_PATHS, LOGO_VIEWBOX } from "@/components/Logo";
 
 /* ==========================================================================
    Filmisch hoofdbeeld: enkele foto's met een trage "camerabeweging" die in
-   elkaar overvloeien, met het MHD-logo groot in het midden.
+   elkaar overvloeien.
 
    - Shot 1 staat meteen klaar (snelle eerste weergave, ook zonder JavaScript).
    - De film start pas na de intro, pauzeert buiten beeld en bij "minder beweging"
      blijft gewoon shot 1 staan.
-   - Het logo verdwijnt bij het scrollen via CSS (.motion-hero-logo in app/motion.css).
    ========================================================================== */
 
 type Shot = {
@@ -32,6 +30,14 @@ export const FILM: { SHOT: number; FADE: number; shots: Shot[] } = {
   FADE: 1.8, // seconden overvloei tussen twee shots
   shots: [
     {
+      slug: "residentie-kalk-en-eik",
+      id: "01",
+      alt: "Leefruimte met keuken, eettafel en zithoek, volledig in maatwerk door MHD",
+      focus: "38% 50%",
+      from: { scale: 1.12, x: 2, y: 0 },
+      to: { scale: 1.12, x: -2, y: 0 },
+    },
+    {
       slug: "carport-eiken",
       id: "02",
       alt: "Eiken bijgebouw met pannendak naast een witte woning",
@@ -40,29 +46,14 @@ export const FILM: { SHOT: number; FADE: number; shots: Shot[] } = {
       to: { scale: 1.16, x: -1.5, y: -1 },
     },
     {
-      slug: "carport-eiken",
+      slug: "bnb-herenhuis",
       id: "01",
-      alt: "Zicht onder de eiken dakconstructie van het bijgebouw",
-      focus: "50% 45%",
+      alt: "Kamer met bed, wenteltrap en kasten op maat in een herenhuis",
+      focus: "50% 50%",
       from: { scale: 1.03, x: 0, y: 0 },
-      to: { scale: 1.17, x: 0, y: 1.5 },
-    },
-    {
-      slug: "residentie-kalk-en-eik",
-      id: "01",
-      alt: "Leefruimte met keuken, eettafel en zithoek, volledig in maatwerk door MHD",
-      focus: "38% 50%",
-      from: { scale: 1.12, x: 2, y: 0 },
-      to: { scale: 1.12, x: -2, y: 0 },
+      to: { scale: 1.15, x: -1, y: 0 },
     },
   ],
-};
-
-const LOGO = {
-  LETTER_RISE: 24, // px die elke letter omhoog komt
-  DURATION: 1.1,
-  STAGGER: 0.12,
-  DELAY: 0.15, // na de intro
 };
 
 export function HeroFilm({ className = "" }: { className?: string }) {
@@ -74,7 +65,6 @@ export function HeroFilm({ className = "" }: { className?: string }) {
       if (!el) return;
       const shots = Array.from(el.querySelectorAll<HTMLElement>("[data-shot]"));
       const imgs = shots.map((s) => s.querySelector("img") as HTMLImageElement);
-      const letters = el.querySelectorAll<SVGPathElement>(".hero-logo path");
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const setCamera = (i: number, p: "from" | "to") => {
@@ -86,8 +76,6 @@ export function HeroFilm({ className = "" }: { className?: string }) {
       shots.forEach((s, i) => gsap.set(s, { opacity: i === 0 ? 1 : 0, zIndex: i === 0 ? 1 : 0 }));
       setCamera(0, "from");
       if (reduce) return;
-
-      gsap.set(letters, { y: LOGO.LETTER_RISE, opacity: 0 });
 
       let current = 0;
       let next: gsap.core.Tween | null = null;
@@ -135,14 +123,6 @@ export function HeroFilm({ className = "" }: { className?: string }) {
       const start = () => {
         if (started) return;
         started = true;
-        gsap.to(letters, {
-          y: 0,
-          opacity: 1,
-          duration: LOGO.DURATION,
-          stagger: LOGO.STAGGER,
-          delay: LOGO.DELAY,
-          ease: "power3.out",
-        });
         camera(0);
         schedule();
       };
@@ -197,15 +177,6 @@ export function HeroFilm({ className = "" }: { className?: string }) {
             </div>
           );
         })}
-      </div>
-      <div className="hero-logo-wrap" aria-hidden="true">
-        <div className="hero-logo motion-hero-logo">
-          <svg viewBox={LOGO_VIEWBOX} fill="currentColor" focusable="false">
-            {LOGO_PATHS.map((d) => (
-              <path key={d} d={d} />
-            ))}
-          </svg>
-        </div>
       </div>
     </div>
   );
