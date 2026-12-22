@@ -26,7 +26,7 @@ type Shot = {
 
 /** Pas hier aan: volgorde, beelden en camerabewegingen. */
 export const FILM: { SHOT: number; FADE: number; shots: Shot[] } = {
-  SHOT: 6.5, // seconden per shot (zonder de overvloei)
+  SHOT: 6, // seconden per shot (zonder de overvloei)
   FADE: 1.8, // seconden overvloei tussen twee shots
   shots: [
     {
@@ -38,20 +38,20 @@ export const FILM: { SHOT: number; FADE: number; shots: Shot[] } = {
       to: { scale: 1.12, x: -2, y: 0 },
     },
     {
-      slug: "carport-eiken",
-      id: "02",
-      alt: "Eiken bijgebouw met pannendak naast een witte woning",
-      focus: "60% 55%",
-      from: { scale: 1.04, x: 1.5, y: 0 },
-      to: { scale: 1.16, x: -1.5, y: -1 },
-    },
-    {
       slug: "bnb-herenhuis",
       id: "01",
       alt: "Kamer met bed, wenteltrap en kasten op maat in een herenhuis",
       focus: "50% 50%",
       from: { scale: 1.03, x: 0, y: 0 },
       to: { scale: 1.15, x: -1, y: 0 },
+    },
+    {
+      slug: "carport-eiken",
+      id: "02",
+      alt: "Eiken bijgebouw met pannendak naast een witte woning",
+      focus: "60% 55%",
+      from: { scale: 1.04, x: 1.5, y: 0 },
+      to: { scale: 1.16, x: -1.5, y: -1 },
     },
   ],
 };
