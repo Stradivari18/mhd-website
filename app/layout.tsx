@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/RevealObserver";
 import { LightboxHost } from "@/components/Lightbox";
 import { IntroOverlay } from "@/components/motion/IntroOverlay";
+import { TitleReveal } from "@/components/motion/TitleReveal";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -76,6 +77,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <RevealObserver />
         <LightboxHost />
         <IntroOverlay />
+        <TitleReveal />
       </body>
     </html>
   );

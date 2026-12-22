@@ -39,6 +39,17 @@
       to { transform: translate3d(0, 18vh, 0); opacity: 0; }
     }
 
+    /* Groot MHD-logo in het hoofdbeeld: schuift omhoog, wordt kleiner en vervaagt */
+    .motion-hero-logo {
+      animation: motion-hero-logo linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 45vh;
+    }
+
+    @keyframes motion-hero-logo {
+      to { transform: translate3d(0, -12vh, 0) scale(0.82); opacity: 0; }
+    }
+
     /* Op gsm de helft van de beweging: rustiger op een klein scherm */
     @media (max-width: 767px) {
       @keyframes motion-hero-zoom {
@@ -49,6 +60,68 @@
       }
     }
   }
+}
+
+/* ---------- Titels uit een masker (components/motion/TitleReveal.tsx) -------
+   Verborgen tot ze gesplitst zijn; vangnet: na 3 s altijd zichtbaar. */
+
+.js [data-title-reveal]:not(.is-split) {
+  visibility: hidden;
+  animation: title-failsafe 0s 3s forwards;
+}
+@keyframes title-failsafe { to { visibility: visible; } }
+@media (prefers-reduced-motion: reduce) {
+  .js [data-title-reveal] { visibility: visible; animation: none; }
+}
+/* Masker iets hoger dan de regel, zodat staarten (g, j, p) niet worden afgeknipt */
+.tl-line-mask { padding-bottom: 0.14em; margin-bottom: -0.14em; }
+
+/* ---------- Filmisch hoofdbeeld (components/motion/HeroFilm.tsx) -----------
+   Shots liggen op elkaar; GSAP doet de camerabeweging (transform op de foto)
+   en de overvloei (opacity op het shot). Grootte en plaats van het logo: hier. */
+
+.hero-film__media { position: absolute; inset: 0; overflow: hidden; background: #0b0b0b; }
+.hero-film__shot { position: absolute; inset: 0; }
+.hero-film__shot:not(:first-child) { opacity: 0; } /* zonder JavaScript: enkel shot 1 */
+.hero-film__shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.hero-film .hero-shade::after { z-index: 3; } /* verdonkering boven alle shots */
+
+.hero-logo-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 14vh; /* iets boven het midden: de titel staat onderaan */
+  pointer-events: none;
+}
+/* Zachte schaduw achter het logo, voor leesbaarheid op lichte beelden */
+.hero-logo-wrap::before {
+  content: "";
+  position: absolute;
+  width: min(70vw, 760px);
+  aspect-ratio: 2 / 1;
+  background: radial-gradient(closest-side, rgba(11, 11, 11, 0.38), rgba(11, 11, 11, 0));
+  translate: 0 -7vh;
+}
+.hero-logo {
+  position: relative;
+  color: #f2efe9;
+  width: clamp(150px, 19vw, 320px);
+}
+.hero-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+@media (max-width: 767px) {
+  .hero-logo { width: clamp(130px, 42vw, 200px); }
+  .hero-logo-wrap { padding-bottom: 30vh; }
 }
 
 /* ---------- Intro "schuifdeur" (components/motion/IntroOverlay.tsx) ---------

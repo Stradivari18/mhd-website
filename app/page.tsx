@@ -5,6 +5,7 @@ import { ProjectHashOpener } from "@/components/LightboxTrigger";
 import { lightboxData } from "@/lib/lightbox";
 import { ArrowLink } from "@/components/ui";
 import { SlideInReveal } from "@/components/motion/SlideInReveal";
+import { HeroFilm } from "@/components/motion/HeroFilm";
 import { Arrow } from "@/components/Logo";
 import { sortedProjects } from "@/content/projects";
 import { site } from "@/content/site";
@@ -54,23 +55,15 @@ export default function Home() {
 
   return (
     <>
-      {/* 01 — Hero: beeldvullend, vloeit onderaan over in het zwarte Expertise-blok */}
+      {/* 01 — Hero: filmisch beeld, vloeit onderaan over in het zwarte Expertise-blok */}
       <section aria-labelledby="hero-title" className="theme-dark relative h-[calc(88svh-var(--header-h))] min-h-[560px] md:h-[calc(100svh-var(--header-h))] md:min-h-[620px] overflow-hidden">
-        <Picture
-          slug="residentie-kalk-en-eik"
-          id="01"
-          alt="Leefruimte met keuken, eettafel en zithoek, volledig in maatwerk door MHD"
-          sizes="100vw"
-          priority
-          ratio="none"
-          focus="38% 50%"
-          className="!absolute inset-0 h-full hero-shade hero-shade--fade hero-zoom motion-hero-media"
-        />
+        {/* Filmisch hoofdbeeld met het MHD-logo in het midden (components/motion/HeroFilm.tsx) */}
+        <HeroFilm className="absolute inset-0" />
         <div className="relative z-10 h-full wrap flex flex-col justify-end pb-[clamp(2.5rem,6vw,5.5rem)]">
           <div className="grid-12 gap-y-8 items-end motion-hero-text">
             <div className="col-span-12 lg:col-span-8">
               <p className="t-label rule text-[#f2efe9]/80 mb-7">{site.name}</p>
-              <h1 id="hero-title" className="t-h1 t-caps !tracking-[0.07em] text-[#f2efe9] max-w-[16ch]">
+              <h1 id="hero-title" data-title-reveal className="t-h1 t-caps !tracking-[0.07em] text-[#f2efe9] max-w-[16ch]">
                 Maatwerk in zijn puurste vorm
               </h1>
             </div>
@@ -121,7 +114,7 @@ export default function Home() {
           {/* Kop gecentreerd boven de hoofdfoto (die staat zelf in het midden van de pagina) */}
           <div className="text-center mb-[clamp(3rem,6vw,6rem)]" data-reveal>
             <p className="t-label rule-center text-accent -translate-x-[0.13em]">Portfolio</p>
-            <h2 id="selected-title" className="t-h2 mt-6">Geselecteerd project</h2>
+            <h2 id="selected-title" data-title-reveal className="t-h2 mt-6">Geselecteerd project</h2>
           </div>
           <div data-reveal>
             <ProjectSpotlight data={{ ...spotlightData, href: `/projecten/#${spotlight.slug}` }} />
@@ -139,7 +132,7 @@ export default function Home() {
           <div className="grid-12 gap-y-10 items-end">
             <div className="col-span-12 lg:col-span-9" data-reveal>
               <p className="t-label rule text-accent mb-8">Contact</p>
-              <h2 id="contact-title" className="t-display t-caps !tracking-[0.06em] fit-caps relative -left-[0.13em]">Een project in gedachten?</h2>
+              <h2 id="contact-title" data-title-reveal className="t-display t-caps !tracking-[0.06em] fit-caps relative -left-[0.13em]">Een project in gedachten?</h2>
               <p className="t-lead text-grey mt-6 relative -left-[0.04em]">We luisteren graag.</p>
             </div>
             <div className="col-span-12 lg:col-span-3 lg:text-right" data-reveal style={delay(150)}>
@@ -156,7 +149,7 @@ function SectionHead({ id, label, title, count }: { id: string; label: string; t
   return (
     <div className="grid-12 gap-y-6 items-end mb-[clamp(3.5rem,7vw,7rem)]" data-reveal>
       <p className="col-span-12 lg:col-span-3 t-label rule text-accent">{label}</p>
-      <h2 id={id} className="col-span-10 lg:col-span-7 t-h2">{title}</h2>
+      <h2 id={id} data-title-reveal className="col-span-10 lg:col-span-7 t-h2">{title}</h2>
       {count ? (
         <span className="col-span-2 text-right t-label text-grey t-num">{String(count).padStart(2, "0")}</span>
       ) : null}

@@ -21,6 +21,7 @@ export function ProjectsIndex({ category }: { category?: Category }) {
               <p className="t-label rule text-accent mb-8">{cat ? "Projecten" : "Portfolio"}</p>
               {/* Zo groot als .t-display, maar het woord past altijd op één regel in de kolom */}
               <h1
+                data-title-reveal
                 className="t-display t-caps !tracking-[0.06em] whitespace-nowrap"
                 style={{ fontSize: `min(clamp(2.5rem, 6.4vw, 6.75rem), calc(100cqi / ${(title.length * 0.83).toFixed(2)}))` }}
               >
