@@ -22,7 +22,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      <section className="wrap pb-[var(--section)]">
+      <section className="wrap pb-[calc((var(--section)-6rem)/2)] md:pb-[calc((var(--section)-8rem)/2)]">
         <div className="grid-12 gap-y-20 border-t border-line pt-12">
           <address className="col-span-12 lg:col-span-4 not-italic flex flex-col gap-10" data-reveal>
             <ContactItem label={site.name}>
