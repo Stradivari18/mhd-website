@@ -26,7 +26,7 @@ type Shot = {
 
 /** Pas hier aan: volgorde, beelden en camerabewegingen. */
 export const FILM: { SHOT: number; FADE: number; shots: Shot[] } = {
-  SHOT: 6, // seconden per shot (zonder de overvloei)
+  SHOT: 4.5, // seconden per shot (zonder de overvloei)
   FADE: 1.8, // seconden overvloei tussen twee shots
   shots: [
     {
