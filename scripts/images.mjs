@@ -39,7 +39,10 @@ async function render(file, width, tint, target) {
   if (!tint) return img.webp({ quality: QUALITY, effort: 5 }).toFile(target);
   const { data, info } = await img.removeAlpha().raw().toBuffer({ resolveWithObject: true });
   applyLook(data, info.channels);
-  return sharp(data, { raw: info }).webp({ quality: QUALITY, effort: 5 }).toFile(target);
+  // Enkel de afmetingen doorgeven: info.premultiplied=true (bij PNG's met transparantie)
+  // laat sharp anders rood en groen "delen door" blauw, met een felgeel beeld als gevolg.
+  const raw = { width: info.width, height: info.height, channels: info.channels };
+  return sharp(data, { raw }).webp({ quality: QUALITY, effort: 5 }).toFile(target);
 }
 
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, "utf8")) : {};
@@ -88,7 +91,7 @@ const ogSrc = path.join(SRC, "residentie-kalk-en-eik", "01.jpg");
 if (fs.existsSync(ogSrc) && (force || !fs.existsSync(og))) {
   const { data, info } = await sharp(ogSrc).rotate().resize(1200, 630, { fit: "cover" }).raw().toBuffer({ resolveWithObject: true });
   applyLook(data, info.channels);
-  await sharp(data, { raw: info }).jpeg({ quality: 82, mozjpeg: true }).toFile(og);
+  await sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } }).jpeg({ quality: 82, mozjpeg: true }).toFile(og);
 }
 
 fs.writeFileSync(LOOK_STAMP, lookJson);
