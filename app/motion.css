@@ -54,10 +54,11 @@
 /* ---------- Titels uit een masker (components/motion/TitleReveal.tsx) -------
    Verborgen tot ze gesplitst zijn; vangnet: na 3 s altijd zichtbaar. */
 
-.js [data-title-reveal]:not(.is-split) {
-  visibility: hidden;
-  animation: title-failsafe 0s 3s forwards;
-}
+.js [data-title-reveal]:not(.is-split) { visibility: hidden; }
+/* Vangnet: lukt het splitsen niet, dan toch zichtbaar. De 3 s tellen pas vanaf het
+   einde van de intro, anders verschijnt de titel al terwijl het paneel wegschuift
+   en springt hij daarna terug weg voor de animatie (hapering bij trage eerste load). */
+html.js:not(.intro-pending) [data-title-reveal]:not(.is-split) { animation: title-failsafe 0s 3s forwards; }
 @keyframes title-failsafe { to { visibility: visible; } }
 @media (prefers-reduced-motion: reduce) {
   .js [data-title-reveal] { visibility: visible; animation: none; }

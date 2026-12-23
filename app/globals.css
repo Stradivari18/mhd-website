@@ -60,6 +60,9 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--header-h) + 16px);
+    /* Ruimte voor de scrollbalk altijd vrijhouden: anders verspringt de pagina
+       zodra de intro (of een lightbox) het scrollen weer vrijgeeft. */
+    scrollbar-gutter: stable;
   }
 
   body {
